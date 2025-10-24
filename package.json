@@ -1,0 +1,30 @@
+{
+    "name": "kutsal-engel",
+    "version": "1.0.0",
+    "description": "Chrome extension to block all users who favorited an entry on eksisozluk.com",
+    "main": "src/background/service-worker.js",
+    "scripts": {
+        "test": "jest",
+        "test:watch": "jest --watch",
+        "test:coverage": "jest --coverage",
+        "test:integration": "jest --testMatch='**/tests/integration/**/*.test.js'",
+        "lint": "eslint src/ tests/",
+        "lint:fix": "eslint src/ tests/ --fix"
+    },
+    "keywords": [
+        "chrome-extension",
+        "eksisozluk",
+        "blocker",
+        "manifest-v3"
+    ],
+    "author": "",
+    "license": "MIT",
+    "devDependencies": {
+        "@types/chrome": "^0.0.268",
+        "eslint": "^8.57.0",
+        "eslint-plugin-security": "^3.0.0",
+        "jest": "^29.7.0",
+        "jest-environment-jsdom": "^29.7.0",
+        "puppeteer": "^21.11.0"
+    }
+}

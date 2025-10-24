@@ -1,0 +1,52 @@
+{
+    "manifest_version": 3,
+    "name": "kutsal engel",
+    "version": "1.0.0",
+    "description": "Block all users who favorited an entry on eksisozluk.com with a single click",
+    "permissions": [
+        "storage"
+    ],
+    "host_permissions": [
+        "https://eksisozluk.com/*"
+    ],
+    "content_scripts": [
+        {
+            "matches": [
+                "https://eksisozluk.com/*"
+            ],
+            "js": [
+                "src/content/ui-injector.js",
+                "src/content/favorite-extractor.js",
+                "src/content/content-script.js"
+            ],
+            "run_at": "document_idle"
+        },
+        {
+            "matches": [
+                "https://eksisozluk.com/ayarlar*"
+            ],
+            "js": [
+                "src/content/settings-injector.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "background": {
+        "service_worker": "src/background/service-worker.js"
+    },
+    "action": {
+        "default_icon": {
+            "16": "src/icons/icon.png",
+            "48": "src/icons/icon.png",
+            "128": "src/icons/icon.png"
+        }
+    },
+    "icons": {
+        "16": "src/icons/icon.png",
+        "48": "src/icons/icon.png",
+        "128": "src/icons/icon.png"
+    },
+    "content_security_policy": {
+        "extension_pages": "script-src 'self'; object-src 'self'"
+    }
+}
